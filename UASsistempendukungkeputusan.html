@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SPK Pemilihan Laptop Terbaik</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:#f4f6f8;
+}
+.sidebar{
+    width:230px;
+    background:#263238;
+    color:white;
+    height:100vh;
+    position:fixed;
+    display:none;
+}
+.sidebar h3{
+    text-align:center;
+    padding:15px 0;
+}
+.sidebar a{
+    display:block;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+}
+.sidebar a:hover{
+    background:#1c252b;
+}
+.content{
+    margin-left:230px;
+    padding:20px;
+    display:none;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+th{
+    background:#eceff1;
+}
+input{
+    width:90%;
+    padding:5px;
+}
+button{
+    background:#263238;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#1c252b;
+}
+.btn-clear{
+    background:#c62828;
+}
+.btn-clear:hover{
+    background:#b71c1c;
+}
+.login-box{
+    width:360px;
+    margin:120px auto;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-box">
+    <h2 style="text-align:center;">Login Sistem</h2>
+    <p style="text-align:center;">SPK Pemilihan Laptop Terbaik</p>
+
+    <input type="text" id="username" placeholder="Username"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+
+    <button onclick="login()">Login</button>
+    <p id="loginMsg" style="color:red;text-align:center;"></p>
+
+    <hr>
+    <p style="font-size:13px;">
+        <b>Akun Demo:</b><br>
+        Username: <b>admin</b><br>
+        Password: <b>admin123</b>
+    </p>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h3>SPK Laptop</h3>
+    <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+    <a href="#" onclick="showPage('data')">Data Laptop</a>
+    <a href="#" onclick="showPage('hasil')">Hasil SAW</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="card">
+<h2>Dashboard</h2>
+<p>
+Sistem ini membantu pengguna menentukan <b>laptop terbaik</b>
+berdasarkan harga, RAM, prosesor, dan kapasitas penyimpanan
+menggunakan metode <b>Simple Additive Weighting (SAW)</b>.
+</p>
+</div>
+
+<!-- DATA -->
+<div id="data" class="card" style="display:none;">
+<h2>Input Data Laptop</h2>
+<table>
+<tr>
+<th>Laptop</th>
+<th>Harga (Juta)</th>
+<th>RAM (GB)</th>
+<th>Prosesor (Skor)</th>
+<th>Storage (GB)</th>
+</tr>
+
+<script>
+for(let i=1;i<=10;i++){
+document.write(`
+<tr>
+<td>A${i}</td>
+<td><input id="a${i}c1" type="number" min="0"></td>
+<td><input id="a${i}c2" type="number" min="0"></td>
+<td><input id="a${i}c3" type="number" min="0"></td>
+<td><input id="a${i}c4" type="number" min="0"></td>
+</tr>
+`);
+}
+</script>
+</table>
+
+<br>
+<button onclick="hitung()">Proses SAW</button>
+<button class="btn-clear" onclick="clearAll()">Clear All</button>
+<p id="msg" style="color:red;margin-top:10px;"></p>
+</div>
+
+<!-- HASIL -->
+<div id="hasil" class="card" style="display:none;">
+<h2>Ranking Laptop Terbaik</h2>
+<div id="output"></div>
+</div>
+
+</div>
+
+<script>
+// LOGIN
+function login(){
+    if(username.value==="admin" && password.value==="admin123"){
+        loginPage.style.display="none";
+        sidebar.style.display="block";
+        content.style.display="block";
+    }else{
+        loginMsg.innerHTML="Username atau password salah!";
+    }
+}
+
+function logout(){
+    location.reload();
+}
+
+function showPage(page){
+    dashboard.style.display="none";
+    data.style.display="none";
+    hasil.style.display="none";
+    document.getElementById(page).style.display="block";
+}
+
+// CLEAR ALL
+function clearAll(){
+    for(let i=1;i<=10;i++){
+        for(let j=1;j<=4;j++){
+            document.getElementById(`a${i}c${j}`).value="";
+        }
+    }
+    document.getElementById("msg").innerHTML="";
+}
+
+// HITUNG SAW
+function hitung(){
+    let dataLaptop=[];
+    let kosong=false;
+
+    for(let i=1;i<=10;i++){
+        let c1=document.getElementById(`a${i}c1`).value;
+        let c2=document.getElementById(`a${i}c2`).value;
+        let c3=document.getElementById(`a${i}c3`).value;
+        let c4=document.getElementById(`a${i}c4`).value;
+
+        if(c1==""||c2==""||c3==""||c4==""){
+            kosong=true;
+            break;
+        }
+
+        dataLaptop.push([+c1,+c2,+c3,+c4]);
+    }
+
+    if(kosong){
+        msg.innerHTML="⚠️ Mohon isi data terlebih dahulu sebelum proses SAW.";
+        return;
+    }else{
+        msg.innerHTML="";
+    }
+
+    let w=[0.30,0.25,0.25,0.20];
+
+    let minHarga=Math.min(...dataLaptop.map(d=>d[0]));
+    let maxRAM=Math.max(...dataLaptop.map(d=>d[1]));
+    let maxCPU=Math.max(...dataLaptop.map(d=>d[2]));
+    let maxStorage=Math.max(...dataLaptop.map(d=>d[3]));
+
+    let hasilSAW=dataLaptop.map(d=>
+        (minHarga/d[0])*w[0]+
+        (d[1]/maxRAM)*w[1]+
+        (d[2]/maxCPU)*w[2]+
+        (d[3]/maxStorage)*w[3]
+    );
+
+    let ranking=hasilSAW.map((v,i)=>({alt:`A${i+1}`,nilai:v}))
+    .sort((a,b)=>b.nilai-a.nilai);
+
+    let html="<table><tr><th>Rank</th><th>Laptop</th><th>Nilai</th></tr>";
+    ranking.forEach((r,i)=>{
+        html+=`<tr><td>${i+1}</td><td>${r.alt}</td><td>${r.nilai.toFixed(4)}</td></tr>`;
+    });
+    html+="</table>";
+
+    output.innerHTML=html;
+    showPage('hasil');
+}
+</script>
+
+</body>
+</html>
